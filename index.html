@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Lessons | Lesson Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .slide { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .slide.active { display: flex; flex-direction: column; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .brainstorm-container { position: relative; width: 100%; max-width: 800px; height: 450px; margin: 0 auto; }
+        .center-node { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; background: #1e3a8a; color: white; padding: 20px; border-radius: 15px; text-align: center; font-weight: bold; width: 280px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 4px solid #bfdbfe; }
+        .satellite-node { position: absolute; width: 170px; background: white; padding: 12px; border-radius: 10px; text-align: center; font-weight: 600; color: #334155; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 2px solid #e2e8f0; transition: transform 0.3s; cursor: pointer; font-size: 0.85rem; }
+        .satellite-node:hover { transform: scale(1.05); border-color: #3b82f6; color: #1d4ed8; }
+        
+        .node-1 { top: 5%; left: 50%; transform: translateX(-50%); }
+        .node-2 { top: 35%; right: 2%; }
+        .node-3 { bottom: 5%; right: 15%; }
+        .node-4 { bottom: 5%; left: 15%; }
+        .node-5 { top: 35%; left: 2%; }
+
+        .answer-reveal { opacity: 0; transform: scale(0.8); transition: all 0.4s ease; display: inline-block; }
+        .answer-reveal.show { opacity: 1; transform: scale(1); }
+
+        .photo-card { transition: all 0.3s ease; border: 4px solid white; }
+        .photo-card:hover { transform: scale(1.02); border-color: #3b82f6; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- Bara de Navigare -->
+    <nav class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center z-50">
+        <div class="font-bold text-xl tracking-wide"><i class="fas fa-graduation-cap mr-2"></i>Unit 8: Learning Lessons</div>
+        <div class="flex gap-2">
+            <button onclick="prevSlide()" class="px-4 py-2 bg-blue-800 hover:bg-blue-700 rounded transition"><i class="fas fa-chevron-left"></i> Prev</button>
+            <span id="slide-counter" class="px-4 py-2 font-semibold">1 / 5</span>
+            <button onclick="nextSlide()" class="px-4 py-2 bg-blue-800 hover:bg-blue-700 rounded transition">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </nav>
+
+    <!-- Zona de Conținut -->
+    <main class="flex-grow p-6 flex items-center justify-center relative w-full max-w-6xl mx-auto">
+
+        <!-- SLIDE 1: Giving Opinion -->
+        <div class="slide active w-full" id="slide-1">
+            <div class="text-center mb-10">
+                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-4 py-1.5 rounded-full shadow-sm uppercase tracking-wider">Warm-up</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mt-6 mb-4">Giving Opinion</h1>
+                <p class="text-slate-500 text-lg">Where do you stand? Think about the statement below.</p>
+            </div>
+            
+            <div class="bg-white p-12 rounded-3xl shadow-xl border-l-8 border-blue-600 mb-12 transform transition hover:scale-[1.01]">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-700 text-center leading-tight">
+                    Traditional exams are the best way to measure intelligence.
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-emerald-600 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-700 transition">
+                    <i class="fas fa-check-double text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Strongly Agree</span>
+                </div>
+                <div class="bg-emerald-400 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-500 transition">
+                    <i class="fas fa-check text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Agree</span>
+                </div>
+                <div class="bg-orange-400 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-orange-500 transition">
+                    <i class="fas fa-times text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Disagree</span>
+                </div>
+                <div class="bg-red-600 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-red-700 transition">
+                    <i class="fas fa-ban text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Strongly Disagree</span>
+                </div>
+            </div>
+            <p class="text-center text-slate-400 mt-8 italic"><i class="fas fa-comment-dots mr-2"></i>Useful phrases: "From my perspective...", "I am inclined to believe that...", "I'm in two minds about this."</p>
+        </div>
+
+        <!-- SLIDE 2: Context Clues - Vocabulary -->
+        <div class="slide w-full" id="slide-2">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800 mb-1">Context Clues - Vocabulary</h1>
+                    <p class="text-slate-500 text-md">Pair Work: Deduce the meaning and match the words with their definitions.</p>
+                </div>
+                <button onclick="revealDefinitions()" class="bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold py-2 px-4 rounded shadow transition text-sm">
+                    <i class="fas fa-eye mr-1"></i> Reveal Answers
+                </button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4 border border-slate-200">
+                <ul class="space-y-4">
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span> 
+                        <p class="text-md">The new <strong class="text-blue-700 font-bold">curriculum</strong><span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-bold">=C</span> focuses on practical skills.</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span> 
+                        <p class="text-md">In most countries, primary education is <strong class="text-blue-700 font-bold">compulsory</strong><span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-bold">=A</span>.</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span> 
+                        <p class="text-md">Instead of one big exam, we have <strong class="text-blue-700 font-bold">continuous assessment</strong><span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-bold">=D</span>.</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-7 h-7 rounded-full flex items-center justify-center shrink-0">4</span> 
+                        <p class="text-md">Simple <strong class="text-blue-700 font-bold">rote learning</strong><span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-bold">=B</span> doesn't help with critical thinking.</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-7 h-7 rounded-full flex items-center justify-center shrink-0">5</span> 
+                        <p class="text-md">Private universities often have very high <strong class="text-blue-700 font-bold">tuition fees</strong><span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-bold">=E</span>.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800 text-white rounded-xl shadow-lg p-5 relative overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-4">
+                    <div class="flex items-center gap-3 bg-slate-700 p-2 rounded">
+                        <span class="font-bold text-yellow-400 text-lg w-6">A</span>
+                        <p class="text-xs">Required by law or a rule; mandatory.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-2 rounded">
+                        <span class="font-bold text-yellow-400 text-lg w-6">B</span>
+                        <p class="text-xs">Learning by repetition rather than understanding.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-2 rounded">
+                        <span class="font-bold text-yellow-400 text-lg w-6">C</span>
+                        <p class="text-xs">The subjects comprising a course of study.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-2 rounded">
+                        <span class="font-bold text-yellow-400 text-lg w-6">D</span>
+                        <p class="text-xs">Evaluating progress throughout a course.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-2 rounded md:col-span-2">
+                        <span class="font-bold text-yellow-400 text-lg w-6">E</span>
+                        <p class="text-xs">The money you pay for being taught.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Image Description -->
+        <div class="slide w-full" id="slide-3">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-slate-800 mb-2">Image Description: Compare & Contrast</h1>
+                <p class="text-blue-600 text-xl font-semibold italic">What are the challenges of each type of studying?</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-10">
+                <div class="photo-card rounded-2xl overflow-hidden shadow-xl w-full md:w-1/2 aspect-video relative group">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-4 bg-black/60 text-white px-3 py-1 rounded">Traditional Group Study</div>
+                </div>
+
+                <div class="photo-card rounded-2xl overflow-hidden shadow-xl w-full md:w-1/2 aspect-video relative group">
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-4 bg-black/60 text-white px-3 py-1 rounded">Solo Tech-Based Learning</div>
+                </div>
+            </div>
+            
+            <div class="text-center p-8">
+                <p class="text-slate-400 italic">Discuss with your partner for 1 minute.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Collaborative Task -->
+        <div class="slide w-full h-full" id="slide-4">
+            <h1 class="text-3xl font-bold text-center text-slate-800 mb-2">Conversation: Collaborative Task</h1>
+            <p class="text-center text-slate-500 mb-6">Discuss with your partner and at the end rank these elements from 1 (Most crucial) to 5.</p>
+
+            <div class="brainstorm-container">
+                <div class="center-node">
+                    <i class="fas fa-lightbulb text-yellow-300 text-2xl mb-2"></i>
+                    <p>What are the most crucial elements for a modern, successful high school?</p>
+                </div>
+
+                <div class="satellite-node node-1">Strict discipline & Rules</div>
+                <div class="satellite-node node-2">Inspiring & Empathetic Teachers</div>
+                <div class="satellite-node node-3">Modern Technology & AI</div>
+                <div class="satellite-node node-4">Free choice of subjects</div>
+                <div class="satellite-node node-5">No exams (Assessment Only)</div>
+                
+                <svg class="absolute top-0 left-0 w-full h-full -z-10" style="pointer-events: none;">
+                    <line x1="50%" y1="50%" x2="50%" y2="15%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="85%" y2="40%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="80%" y2="85%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="20%" y2="85%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="15%" y2="40%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Reflect -->
+        <div class="slide w-full" id="slide-5">
+            <h1 class="text-4xl font-bold text-center text-slate-800 mb-6">Reflect & Improve</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-blue-600">
+                    <h2 class="text-xl font-bold text-slate-800 mb-3"><i class="fas fa-tasks text-blue-600 mr-2"></i>Self-Assessment Checklist</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <div class="w-6 h-6 border-2 border-blue-200 rounded flex items-center justify-center text-white bg-blue-50 text-xs">1</div>
+                            <span>Did I use at least 2 words from our vocabulary?</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <div class="w-6 h-6 border-2 border-blue-200 rounded flex items-center justify-center text-white bg-blue-50 text-xs">2</div>
+                            <span>Did I ask my partner "What's your take on this?"</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <div class="w-6 h-6 border-2 border-blue-200 rounded flex items-center justify-center text-white bg-blue-50 text-xs">3</div>
+                            <span>Did I provide reasons for my rankings?</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <div class="w-6 h-6 border-2 border-blue-200 rounded flex items-center justify-center text-white bg-blue-50 text-xs">4</div>
+                            <span>Did I disagree politely using "I see your point, but..."?</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 p-6 rounded-2xl shadow-md border-t-8 border-amber-400">
+                    <h2 class="text-xl font-bold text-amber-900 mb-3"><i class="fas fa-language text-amber-500 mr-2"></i>Helpful Language</h2>
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-white p-2 rounded shadow-sm border-l-4 border-amber-200">
+                            <p class="text-amber-800 font-semibold">In the first picture... whereas in the second...</p>
+                        </div>
+                        <div class="bg-white p-2 rounded shadow-sm border-l-4 border-amber-200">
+                            <p class="text-amber-800 font-semibold">A major challenge here might be...</p>
+                        </div>
+                        <div class="bg-white p-2 rounded shadow-sm border-l-4 border-amber-200">
+                            <p class="text-amber-800 font-semibold">I'm of the opinion that... / I couldn't agree more!</p>
+                        </div>
+                        <div class="bg-white p-2 rounded shadow-sm border-l-4 border-amber-200">
+                            <p class="text-amber-800 font-semibold">That being said... / You've hit the nail on the head.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 p-6 bg-slate-800 rounded-2xl text-center">
+                <p class="text-blue-300 font-bold uppercase tracking-widest text-xs mb-2">Final Reflection</p>
+                <p class="text-white text-lg">Which of the 5 elements did you and your partner agree was the absolute most important?</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            document.getElementById('slide-counter').innerText = `${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) { currentSlide++; updateSlide(); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) { currentSlide--; updateSlide(); }
+        }
+
+        function revealDefinitions() {
+            document.querySelectorAll('.answer-reveal').forEach(el => el.classList.toggle('show'));
+        }
+    </script>
+</body>
+</html>
